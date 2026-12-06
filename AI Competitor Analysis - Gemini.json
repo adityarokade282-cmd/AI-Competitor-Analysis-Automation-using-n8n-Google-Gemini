@@ -1,0 +1,247 @@
+{
+  "name": "AI Competitor Analysis - Gemini",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "17ab7c26-dca3-49c1-a6a5-e544427b6a48",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1111111-1111-4111-8111-111111111111",
+              "name": "your_business",
+              "value": "My Business",
+              "type": "string"
+            },
+            {
+              "id": "b2222222-2222-4222-8222-222222222222",
+              "name": "industry",
+              "value": "Web Design and AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "b3333333-3333-4333-8333-333333333333",
+              "name": "target_market",
+              "value": "Small businesses in India",
+              "type": "string"
+            },
+            {
+              "id": "b4444444-4444-4444-8444-444444444444",
+              "name": "competitors",
+              "value": "Competitor 1: Add name, website, services, pricing, strengths and weaknesses here.\\nCompetitor 2: Add name, website, services, pricing, strengths and weaknesses here.\\nCompetitor 3: Add name, website, services, pricing, strengths and weaknesses here.",
+              "type": "string"
+            },
+            {
+              "id": "b5555555-5555-4555-8555-555555555555",
+              "name": "analysis_goal",
+              "value": "Find competitor strengths, weaknesses, pricing opportunities, marketing strategy ideas and ways my business can stand out.",
+              "type": "string"
+            },
+            {
+              "id": "8b5479c8-db50-40c2-ae2d-e6d293549126",
+              "name": "Date ",
+              "value": "06.12.2026",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "784174ba-1444-46ae-87cd-fe587321465a",
+      "name": "Enter Business and Competitor Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": ""
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({contents: [{parts: [{text: `Act as a professional market research analyst.\n\nAnalyze the competitors using the information provided below.\n\nBusiness Name: ${$json.your_business}\n\nIndustry: ${$json.industry}\n\nTarget Market: ${$json.target_market}\n\nCompetitors: ${$json.competitors}\n\nAnalysis Goal: ${$json.analysis_goal}\n\nProvide a detailed competitor analysis covering:\n\n1. Competitor strengths\n2. Competitor weaknesses\n3. Pricing comparison\n4. Services comparison\n5. Market opportunities\n6. Marketing strategies\n7. Competitive advantages\n8. Recommendations for my business\n\nUse clear headings and bullet points. Do not invent missing information. Clearly mention unavailable data.`}]}]}) }}",
+        "options": {}
+      },
+      "id": "f6632ed9-12ad-4f1c-a67a-9160d6d70832",
+      "name": "Gemini - Analyze Competitors",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1o1t060nmb3qEJtVkJ6JuaUP-B-9DCSPd6CD7kUNoYfI",
+          "mode": "list",
+          "cachedResultName": "Competitor Analysis",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1t060nmb3qEJtVkJ6JuaUP-B-9DCSPd6CD7kUNoYfI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1t060nmb3qEJtVkJ6JuaUP-B-9DCSPd6CD7kUNoYfI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Business Name": "={{ $('Enter Business and Competitor Details').item.json.your_business }}",
+            "Industry": "={{ $('Enter Business and Competitor Details').item.json.industry }}",
+            "Competitors": "={{ $('Enter Business and Competitor Details').item.json.competitors }}",
+            "Analysis Result": "={{ $('Enter Business and Competitor Details').item.json.analysis_goal }}",
+            "Date": "={{ $('Enter Business and Competitor Details').item.json['Date '] }}"
+          },
+          "matchingColumns": [
+            "Business Name"
+          ],
+          "schema": [
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Competitors",
+              "displayName": "Competitors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Analysis Result",
+              "displayName": "Analysis Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        0
+      ],
+      "id": "10f96052-1e3b-458c-ae8d-2479c6f0f11e",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RyKnlzIYH4mRml6u",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Enter Business and Competitor Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enter Business and Competitor Details": {
+      "main": [
+        [
+          {
+            "node": "Gemini - Analyze Competitors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Analyze Competitors": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9c60b652-b451-4ab9-89aa-18945e9904b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9bb2ab1a49ba4c0e99e4ae77b8db58c1d20e1956a20674e9e0f719996a88fe56"
+  },
+  "nodeGroups": [],
+  "id": "cSXXgkWy0HY16ArQ",
+  "tags": []
+}
